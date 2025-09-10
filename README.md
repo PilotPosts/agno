@@ -129,6 +129,24 @@ Given that each framework is different and we won't be able to tune their perfor
 
 We welcome contributions, read our [contributing guide](https://github.com/agno-agi/agno/blob/v2.0/CONTRIBUTING.md) to get started.
 
+## Local development
+
+These helper scripts make it easy to work on Agno in a fresh environment.
+
+```bash
+./bb.sh   # set up dependencies in a new container
+./bbb.sh  # run lint, type checks, and tests
+```
+
+To install manually without the scripts:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -e libs/agno[dev]
+pytest --maxfail=1 --disable-warnings -q
+```
+
 ## Telemetry
 
 Agno logs which model an agent used so we can prioritize updates to the most popular providers. You can disable this by setting `AGNO_TELEMETRY=false` in your environment.
